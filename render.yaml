@@ -1,10 +1,10 @@
-# Blueprint de Render (HU-NF08: despliegue en PaaS Free Tier)
+# Blueprint de Render (HU-NF08: despliegue en PaaS Free Tier) - versión final v1.1 (Sprint 4)
 services:
   - type: web
     name: neurogest-mvp
     runtime: python
     plan: free
-    branch: mvp
+    branch: main
     buildCommand: ./build.sh
     startCommand: gunicorn neurogest_project.wsgi:application
     envVars:

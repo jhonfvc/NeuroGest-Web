@@ -54,6 +54,8 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_HSTS_SECONDS = 60 * 60 * 24
+    # security.W005 / W021 se aceptan: onrender.com es un dominio compartido y no
+    # se pueden forzar sus subdominios ni inscribirlo en la lista de precarga HSTS.
 
 
 # Application definition
@@ -181,6 +183,9 @@ else:
             'BACKEND': 'django.core.mail.backends.console.EmailBackend',
         },
     }
+    # Sprint 4 (check --deploy): sin SMTP configurado, los enlaces de recuperación (HU-02)
+    # quedan en los logs de Render. Riesgo aceptado y documentado en el informe (9.4).
+    SILENCED_SYSTEM_CHECKS = ['mail.E001']
 
 DEFAULT_FROM_EMAIL = 'NeuroGest <no-responder@neurogest.pe>'
 
