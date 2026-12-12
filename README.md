@@ -2,7 +2,10 @@
 Sistema Web de Historias Clínicas y Agendamiento para un consultorio neurológico en Villa El Salvador.
 Proyecto de Ingeniería de Software – Grupo 3, UNTELS (2026).
 
-**Stack:** Django 6.1 (patrón MVT) · Tailwind CSS · SQLite en desarrollo (SQL Server en producción) · API REST de DNI.
+**Stack:** Django 6.1 (patrón MVT) · Tailwind CSS · SQLite en desarrollo y PostgreSQL en producción (Render) · API REST de DNI.
+
+**Versión final:** v1.1 (Sprint 4) · 20 historias de usuario · 103 pruebas automatizadas (cobertura 91 %).
+**Sistema en línea:** https://neurogest-mvp.onrender.com
 
 ## Instalación local
 ```bash
@@ -24,8 +27,23 @@ Sin `RENIEC_API_TOKEN` el sistema funciona igual: la búsqueda por DNI pasa auto
 
 ## Pruebas
 ```bash
-python manage.py test
+python manage.py test                      # 103 pruebas
+python -m coverage run --source=seguridad,admision,hce,reportes --omit="*/migrations/*,*/tests*.py" manage.py test
+python -m coverage report                  # cobertura (91 % en v1.1)
 ```
+
+## Despliegue en Render
+- `render.yaml` (Blueprint) crea el servicio web y la base PostgreSQL; `build.sh` instala dependencias, ejecuta `collectstatic` y `migrate`, y carga los datos demo con `cargar_demo` si `CARGAR_DEMO=True`.
+- El servicio despliega la rama `main` (versión v1.1). Variables: `DJANGO_SECRET_KEY`, `DATABASE_URL`, `CARGAR_DEMO`, `DEMO_PASSWORD` y, opcionales, `RENIEC_API_TOKEN` y `EMAIL_HOST*`.
+- Verificar la configuración segura con `DEBUG=False python manage.py check --deploy`.
+- La base PostgreSQL gratuita vence a los 30 días: respaldar con `pg_dump` antes del vencimiento y recrearla con *Blueprint → Manual Sync* (riesgo R-08).
+
+## Versiones
+| Etiqueta | Rama | Contenido |
+|---|---|---|
+| `v0.1-mvp` | `mvp` | MVP del Sprint 2 (HU-01 a HU-12) |
+| `v1.0` | `main` | Código de las 20 HU |
+| `v1.1` | `main` | Versión final del Sprint 4: configuración de producción y despliegue |
 
 ## Módulos y Historias de Usuario
 | Épica | App | HU |
